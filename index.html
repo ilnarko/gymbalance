@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>GymBalance</title>
+<meta name="claude:search" content="GymBalance — учебный MVP веб-платформы для гимнастики. Спортсменки оценивают прошедшие тренировки, видят свою нагрузку и динамику; тренер видит группу и нейтральные пометки внимания; закрытый канал связи с доверенным взрослым. Похож на дневник тренировок и трекер нагрузки.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f5;--card:#fff;--ink:#17212b;--mut:#5b6b7a;--line:#d5dde4;--ac:#0f766e;--acs:#d8efec;--warn:#b45309;--warns:#fdf0dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--card:#18222b;--ink:#e8eef3;--mut:#9fb0be;--line:#2b3a46;--ac:#4fd1c0;--acs:#173a38;--warn:#f0b35c;--warns:#3a2d14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171d;--card:#18222b;--ink:#e8eef3;--mut:#9fb0be;--line:#2b3a46;--ac:#4fd1c0;--acs:#173a38;--warn:#f0b35c;--warns:#3a2d14;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:20px}.logo i{font-style:normal;color:var(--ac)}
+main{max-width:920px;margin:0 auto;padding:20px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+nav button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:10px;cursor:pointer;min-height:42px}
+nav button.on,.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+:root[data-theme="dark"] nav button.on,:root[data-theme="dark"] .btn.pri{color:#06201d}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on,:root:not([data-theme="light"]) .btn.pri{color:#06201d}}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.mut{color:var(--mut);font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{font-size:26px;display:block}
+label{display:block;font-weight:500;margin:12px 0 4px}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:auto;margin-right:8px}
+.auth{max-width:400px;margin:40px auto}
+.sess{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.sess.done{background:var(--acs);border-color:transparent}
+.sess>.row{justify-content:space-between}
+.scale{display:flex;gap:6px;flex-wrap:wrap}.scale button{min-width:46px;min-height:46px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.scale button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tp{display:block;width:100%;text-align:left;margin-bottom:8px;font:inherit;padding:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;cursor:pointer;min-height:52px}.tp.on{border-color:var(--ac);background:var(--acs);font-weight:700}.flag{background:var(--warns);color:var(--warn);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px}
+.ok{color:var(--ac)}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.wrap{overflow-x:auto}.err{color:var(--warn);font-size:14px;min-height:20px}
+svg text{fill:var(--mut);font:11px Onest,sans-serif}.note{font-size:13px;color:var(--mut);text-align:center;padding:20px}
+nav button{display:inline-flex;align-items:center;gap:8px}.ic{font-size:18px;line-height:1;font-weight:400}
+.av{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acs);color:var(--ac);font-weight:700;font-size:15px;vertical-align:middle}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:18px;padding:18px;margin-bottom:14px}.hero h1{margin:0 0 4px}.hero p{margin:0}
+.ring{width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}.ring span{background:var(--card);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--acs);color:var(--ac);vertical-align:middle}.chip.w{background:var(--warns);color:var(--warn)}
+.scale button{font-size:18px}
+@media(max-width:640px){.hide{display:none}main{padding:14px 14px 100px}nav{position:fixed;left:0;right:0;bottom:0;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);z-index:5;flex-wrap:nowrap;gap:4px}nav button{flex:1;flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;min-height:54px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Gym<i>Balance</i></div><div id="who" class="row"></div></header>
+<main id="app"></main>
+<div class="note">GymBalance — учебный MVP. Не диагностирует и не решает, можно ли тренироваться.</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DAYS=['','Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const ZONES=['Спина','Шея','Плечо','Локоть/кисть','Колено','Голеностоп/стопа','Другое'];
+let DB,me=null,tab='',open=null,draft={};
+function seed(){
+  const d={users:[
+    {u:'demo',p:'demo123',role:'athlete',name:'Демо Спортсменка',group:'A'},
+    {u:'aigerim',p:'demo123',role:'athlete',name:'Айгерим',group:'B',share:true},
+    {u:'coach',p:'coach123',role:'coach',name:'Тренер'},
+    {u:'adult',p:'adult123',role:'adult',name:'Доверенный взрослый'}],
+    sched:{A:[{d:1,t:'17:00',m:90},{d:3,t:'17:00',m:90},{d:5,t:'16:30',m:120}],B:[{d:2,t:'18:00',m:90},{d:4,t:'18:00',m:90},{d:6,t:'11:00',m:120}]},
+    rep:[],msgs:[],rev:{}};
+  [['demo','A'],['aigerim','B']].forEach(([u,g],k)=>{
+    sessions(d,g,35).forEach((s,i)=>{
+      if(i%4===3)return;
+      const recent=(Date.now()-s.start)<7*864e5;
+      d.rep.push({u,key:s.key,date:ymd(s.start),rpe:Math.min(10,5+(i%3)+(recent&&k===0?2:0)),dur:s.m,mood:3+(i%2),pain:k===1&&recent&&i%2===0,zone:k===1?'Колено':'',note:''});
+    });
+  });
+  return d;
+}
+function load(){try{const r=localStorage.getItem('gb2');if(r)return JSON.parse(r)}catch(e){}return seed()}
+function save(){try{localStorage.setItem('gb2',JSON.stringify(DB))}catch(e){}}
+function ymd(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function sessions(db,g,days){
+  const out=[],now=Date.now(),sl=db.sched[g]||[];
+  for(let i=0;i<days;i++){const day=new Date();day.setHours(0,0,0,0);day.setDate(day.getDate()-i);
+    const wd=day.getDay()||7;
+    sl.forEach((s,idx)=>{if(s.d!==wd)return;const [h,m]=s.t.split(':');const st=new Date(day);st.setHours(+h,+m,0,0);
+      const start=st.getTime(),end=start+s.m*6e4;if(end<=now)out.push({key:ymd(start)+'|'+g+'|'+idx,start,m:s.m,t:s.t})});}
+  return out.sort((a,b)=>b.start-a.start);
+}
+const fmt=t=>{const d=new Date(t);return DAYS[d.getDay()||7]+', '+d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})};
+const load_=r=>r.rpe*r.dur;
+function monday(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()||7)-1));return d.getTime()}
+function weekly(u,n){const m0=monday(Date.now()),out=[];
+  for(let i=n-1;i>=0;i--){const a=m0-i*7*864e5,b=a+7*864e5;
+    out.push({a,v:DB.rep.filter(r=>r.u===u&&new Date(r.date).getTime()>=a-36e5*3&&new Date(r.date).getTime()<b-36e5*3).reduce((s,r)=>s+load_(r),0)})}
+  return out}
+function flags(u){
+  const f=[],mine=DB.rep.filter(r=>r.u===u).sort((a,b)=>b.date.localeCompare(a.date));
+  if(!mine.length||(Date.now()-new Date(mine[0].date))>10*864e5)f.push('Мало данных: нет оценок более 10 дней. Это не значит, что всё в порядке — стоит узнать у спортсменки.');
+  const w=weekly(u,4),prev=(w[0].v+w[1].v+w[2].v)/3;
+  if(prev>0&&w[3].v>prev*1.3)f.push('Нагрузка за эту неделю выше обычной на '+Math.round((w[3].v/prev-1)*100)+'%. Стоит обсудить план.');
+  const p=mine.filter(r=>r.pain&&(Date.now()-new Date(r.date))<14*864e5);
+  if(p.length>=2)f.push('За 14 дней отмечено неприятных ощущений: '+p.length+' (чаще: '+esc(p[0].zone||'зона не указана')+'). Стоит уточнить, как она себя чувствует.');
+  return f}
+function bars(items){
+  if(!items.length)return '<p class="mut">Пока нет оценённых тренировок.</p>';
+  const W=Math.max(320,items.length*54),H=170,mx=Math.max(...items.map(i=>i.v),1);
+  return '<div class="wrap"><svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Нагрузка по датам">'+items.map((it,i)=>{const h=Math.round(it.v/mx*110),x=i*54+12;
+    return '<rect x="'+x+'" y="'+(125-h)+'" width="34" height="'+h+'" rx="5" fill="var(--ac)"/><text x="'+(x+17)+'" y="'+(120-h)+'" text-anchor="middle">'+it.v+'</text><text x="'+(x+17)+'" y="145" text-anchor="middle">'+it.l+'</text>'}).join('')+'</svg></div>'}
+function line(items){
+  const W=520,H=170,mx=Math.max(...items.map(i=>i.v),1),st=(W-60)/(items.length-1||1);
+  const pts=items.map((it,i)=>[30+i*st,125-it.v/mx*105]);
+  return '<div class="wrap"><svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Нагрузка по неделям"><polyline fill="none" stroke="var(--ac)" stroke-width="3" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+
+    pts.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="var(--ac)"/><text x="'+p[0]+'" y="'+(p[1]-10)+'" text-anchor="middle">'+items[i].v+'</text><text x="'+p[0]+'" y="150" text-anchor="middle">'+items[i].l+'</text>').join('')+'</svg></div>'}
+const wl=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+
+function head(){
+  $('#who').innerHTML=me?'<span class="av">'+esc(me.name[0])+'</span><span class="mut hide">'+esc(me.name)+'</span><button class="btn" onclick="logout()">Выйти</button>':'';
+}
+function logout(){me=null;try{localStorage.removeItem('gbme')}catch(e){}tab='';render()}
+function render(){head();
+  if(!me)return auth();
+  const tabs={athlete:[['tr','<b class="ic">🏠</b>Сегодня'],['db','<b class="ic">📈</b>Дашборд'],['ch','<b class="ic">💬</b>Поговорить']],coach:[['gr','<b class="ic">👥</b>Группа'],['sc','<b class="ic">🗓️</b>Расписание']],adult:[['in','<b class="ic">💬</b>Обращения']]}[me.role];
+  if(!tabs.find(t=>t[0]===tab))tab=tabs[0][0];
+  $('#app').innerHTML='<nav aria-label="Разделы">'+tabs.map(t=>'<button class="'+(t[0]===tab?'on':'')+'" onclick="tab=\''+t[0]+'\';open=null;render()">'+t[1]+'</button>').join('')+'</nav><div id="v"></div>';
+  ({tr:vTr,db:vDb,ch:vCh,gr:vGr,sc:vSc,in:vIn})[tab]();
+}
+let mode='login';
+function auth(){
+  const reg=mode==='reg';
+  $('#app').innerHTML='<div class="card auth"><h1>'+(reg?'Регистрация':'Вход')+'</h1><p class="mut">'+(reg?'Регистрация спортсменки.':'Демо: demo / demo123 · coach / coach123 · adult / adult123')+'</p>'+
+  (reg?'<label for="n">Имя</label><input id="n" autocomplete="name">':'')+
+  '<label for="u">Имя пользователя</label><input id="u" autocomplete="username"><label for="p">Пароль</label><input id="p" type="password" autocomplete="current-password">'+
+  (reg?'<label for="g">Группа</label><select id="g">'+Object.keys(DB.sched).map(g=>'<option>'+esc(g)+'</option>').join('')+'</select><p class="mut">Группу можно изменить: её подтверждает тренер.</p><label><input type="checkbox" id="c">Я согласна на сбор данных о тренировках и самочувствии. Данные видят только тренер и назначенный взрослый, текст личных обращений тренер не видит. Участие добровольное.</label>':'')+
+  '<div class="err" id="e" role="alert"></div><div class="row"><button class="btn pri" onclick="'+(reg?'doReg()':'doLogin()')+'">'+(reg?'Зарегистрироваться':'Войти')+'</button><button class="btn" onclick="mode=\''+(reg?'login':'reg')+'\';render()">'+(reg?'У меня есть аккаунт':'Создать аккаунт')+'</button></div></div>'}
+function doLogin(){const u=$('#u').value.trim().toLowerCase(),p=$('#p').value;const x=DB.users.find(x=>x.u===u&&x.p===p);
+  if(!x){$('#e').textContent='Неверное имя пользователя или пароль. Проверьте данные и попробуйте снова.';return}
+  me=x;try{localStorage.setItem('gbme',u)}catch(e){}render()}
+function doReg(){const u=$('#u').value.trim().toLowerCase(),p=$('#p').value,n=$('#n').value.trim();
+  if(!n||!u||p.length<6){$('#e').textContent='Заполните имя, имя пользователя и пароль не короче 6 символов.';return}
+  if(DB.users.some(x=>x.u===u)){$('#e').textContent='Это имя пользователя уже занято. Выберите другое.';return}
+  if(!$('#c').checked){$('#e').textContent='Для регистрации нужно подтвердить согласие.';return}
+  me={u,p,role:'athlete',name:n,group:$('#g').value};DB.users.push(me);save();try{localStorage.setItem('gbme',u)}catch(e){}render()}
+
+function vTr(){
+  const ss=sessions(DB,me.group,14),done=new Set(DB.rep.filter(r=>r.u===me.u).map(r=>r.key));
+  const todo=ss.filter(s=>!done.has(s.key)),pct=ss.length?Math.round((ss.length-todo.length)/ss.length*100):0;
+  $('#v').innerHTML='<div class="hero"><div><h1>Привет, '+esc(me.name.split(' ')[0])+'!</h1><p>'+(todo.length?'Ждут оценки: <b>'+todo.length+'</b>. Это займёт меньше минуты.':'Все тренировки оценены. Отдыхай!')+'</p></div><div class="ring" style="--p:'+pct+'"><span>'+(ss.length-todo.length)+'/'+ss.length+'</span></div></div><button class="tp" onclick="tab=\'ch\';render()">💬 Мне нужно с кем-то поговорить</button><h2>Прошедшие тренировки · группа '+esc(me.group)+'</h2>'+
+  (ss.length?ss.map(s=>{const r=DB.rep.find(r=>r.u===me.u&&r.key===s.key);
+    return '<div class="sess '+(r?'done':'')+'"><div class="row"><div><b>'+fmt(s.start)+', '+s.t+'</b><div class="mut">'+s.m+' мин'+(r?' · нагрузка '+load_(r)+' у.е.':'')+'</div></div>'+
+    '<button class="btn '+(r?'':'pri')+'" onclick="openS(\''+s.key+'\')">'+(r?'Изменить':'Оценить')+'</button></div>'+(open===s.key?form(s):'')+'</div>'}).join(''):'<div class="card">Для группы '+esc(me.group)+' пока нет прошедших занятий. Расписание задаёт тренер.</div>')+
+  (todo.length?'<p class="mut">Ждут оценки: '+todo.length+'</p>':'')}
+function sc(id,n,from,val){return '<div class="scale" role="group" aria-label="'+id+'">'+Array.from({length:n},(_,i)=>i+from).map(v=>'<button class="'+(v===val?'on':'')+'" onclick="draft.'+id+'='+v+';this.parentNode.querySelectorAll(\'button\').forEach(b=>b.classList.remove(\'on\'));this.classList.add(\'on\')">'+(id==='mood'?['😞','😕','😐','🙂','😄'][v-1]:v)+'</button>').join('')+'</div>'}
+function form(s){
+  return '<div style="margin-top:12px"><p class="mut">Это займёт меньше минуты. Можно сразу нажать «Сохранить» — или поменять ответы.</p><label>Насколько тяжёлой была тренировка? (1 — очень легко, 10 — на пределе)</label>'+sc('rpe',10,1,draft.rpe)+
+  '<label>Как вы себя чувствуете? (1 — плохо, 5 — отлично)</label>'+sc('mood',5,1,draft.mood)+
+  '<label><input type="checkbox" id="pn" '+(draft.pain?'checked':'')+' onchange="draft.pain=this.checked;$(\'#pz\').hidden=!this.checked">Была боль или неприятные ощущения</label>'+
+  '<div id="pz" '+(draft.pain?'':'hidden')+'><label for="zn">Где</label><select id="zn" onchange="draft.zone=this.value">'+ZONES.map(z=>'<option '+(z===draft.zone?'selected':'')+'>'+z+'</option>').join('')+'</select></div>'+
+  '<label for="nt">Комментарий (по желанию)</label><textarea id="nt" rows="2" onchange="draft.note=this.value">'+esc(draft.note)+'</textarea>'+
+  '<div class="row" style="margin-top:12px"><button class="btn pri" onclick="saveRep(\''+s.key+'\','+s.m+')">Сохранить оценку</button><button class="btn" onclick="open=null;render()">Не сейчас</button></div>'+
+  '<p class="mut">Если боль сильная или не проходит — скажите взрослому или врачу. Платформа не ставит диагнозы.</p></div>'}
+function saveRep(key,m){draft.note=$('#nt').value;DB.rep=DB.rep.filter(r=>!(r.u===me.u&&r.key===key));
+  DB.rep.push({u:me.u,key,date:key.split('|')[0],rpe:draft.rpe,dur:m,mood:draft.mood,pain:!!draft.pain,zone:draft.pain?draft.zone:'',note:draft.note,sec:draft.sec||Math.min(600,Math.round((Date.now()-draft.t0)/1000))});save();open=null;render()}
+function vDb(){
+  const mine=DB.rep.filter(r=>r.u===me.u).sort((a,b)=>a.date.localeCompare(b.date)),w=weekly(me.u,6);
+  const thisW=w[5].v,last=mine.slice(-14).map(r=>({v:load_(r),l:wl(r.date)}));
+  $('#v').innerHTML='<h1>Мой дашборд</h1><p class="mut">Нагрузка = тяжесть (1–10) × длительность в минутах, в условных единицах.</p>'+
+  '<div class="stats"><div class="stat"><b>'+mine.length+'</b>оценённых тренировок</div><div class="stat"><b>'+mine.filter(r=>(Date.now()-new Date(r.date))<7*864e5).length+'</b>за 7 дней</div><div class="stat"><b>'+thisW+'</b>нагрузка за эту неделю</div></div>'+
+  '<div class="card"><h2>Нагрузка по датам</h2>'+bars(last)+'</div><div class="card"><h2>Динамика за 6 недель</h2>'+line(w.map(x=>({v:x.v,l:wl(x.a)})))+'</div><div class="card"><label><input type="checkbox" '+(me.share?'checked':'')+' onchange="me.share=this.checked;save()">Показывать доверенному взрослому, где и когда у меня были неприятные ощущения</label><p class="mut">Только дата и зона, без комментариев. Выключить можно в любой момент.</p></div>'}
+let topic='';
+const TOPICS=['Я очень устала','Что-то болит','Мне трудно говорить с тренером','Хочу просто поговорить'];
+function vCh(){
+  const mine=DB.msgs.filter(m=>m.from===me.u).slice().reverse(),SL={new:'Доставлено',read:'Прочитано',talked:'Взрослый с вами связался'};
+  $('#v').innerHTML='<div class="card"><h1>Я хочу поговорить</h1><p>Выберите, что ближе всего. Сообщение получит только доверенный взрослый. <b>Тренер его не увидит.</b></p>'+
+  TOPICS.map(t=>'<button class="tp" data-t="'+t+'" onclick="topic=this.dataset.t;document.querySelectorAll(\'.tp\').forEach(b=>b.classList.toggle(\'on\',b===this))">'+t+'</button>').join('')+
+  '<label for="mt">Добавьте пару слов (по желанию)</label><textarea id="mt" rows="3"></textarea><div class="err" id="e" role="alert"></div><button class="btn pri" onclick="send()">Отправить взрослому</button>'+
+  '<p class="mut">Что дальше: взрослый получит сообщение и свяжется с вами лично. Если нужна срочная помощь — позвоните близкому взрослому или в скорую.</p></div>'+
+  (mine.length?'<div class="card"><h2>Мои обращения</h2>'+mine.map(m=>'<p>'+esc(m.topic||'Обращение')+' · <span class="ok">'+SL[m.st||(m.read?'read':'new')]+'</span> <span class="mut">'+new Date(m.ts).toLocaleDateString('ru-RU')+'</span></p>').join('')+'</div>':'')}
+function send(){const t=$('#mt').value.trim();if(!topic){$('#e').textContent='Выберите, что ближе всего.';return}
+  DB.msgs.push({from:me.u,name:me.name,topic,text:t,ts:Date.now(),st:'new'});topic='';save();render()}
+function setM(ts,st){DB.msgs.find(x=>x.ts===ts).st=st;save();render()}
+function vIn(){
+  const SL={new:'Новое',read:'Прочитано',talked:'Вы связались'},sh=DB.users.filter(u=>u.role==='athlete'&&u.share);
+  $('#v').innerHTML='<h1>Обращения</h1><p class="mut">Доступны только вам.</p>'+
+  '<div class="card"><h2>Порядок реакции (черновик — согласуйте до пилота)</h2><p class="mut">1. Прочитать обращение и связаться лично. 2. Не передавать текст тренеру без согласия спортсменки. 3. При сильной боли или тревоге — врач или скорая помощь.</p></div>'+
+  (DB.msgs.length?DB.msgs.slice().reverse().map(m=>{const st=m.st||(m.read?'read':'new');return '<div class="card"><b>'+esc(m.name)+'</b> · '+esc(m.topic||'Обращение')+' <span class="mut">'+new Date(m.ts).toLocaleString('ru-RU')+'</span>'+(m.text?'<p>'+esc(m.text)+'</p>':'')+'<p class="'+(st==='new'?'':'ok')+'">'+SL[st]+'</p><div class="row">'+(st==='new'?'<button class="btn" onclick="setM('+m.ts+',\'read\')">Прочитано</button>':'')+(st!=='talked'?'<button class="btn pri" onclick="setM('+m.ts+',\'talked\')">Я связался(лась) со спортсменкой</button>':'')+'</div></div>'}).join(''):'<div class="card">Новых обращений нет.</div>')+
+  '<h2>История ощущений</h2><p class="mut">Только по спортсменкам, которые сами разрешили. Без комментариев и медицинских названий: дата и зона, как она их отметила.</p>'+
+  (sh.length?sh.map(a=>{const p=DB.rep.filter(r=>r.u===a.u&&r.pain).sort((x,y)=>y.date.localeCompare(x.date)).slice(0,10);return '<div class="card"><b>'+esc(a.name)+'</b>'+(p.length?p.map(r=>'<div>'+wl(r.date)+' — '+esc(r.zone||'зона не указана')+'</div>').join(''):'<div class="mut">Неприятных ощущений не отмечено.</div>')+'</div>'}).join(''):'<div class="card mut">Пока никто не открыл доступ.</div>')}
+function vGr(){
+  const aths=DB.users.filter(u=>u.role==='athlete');
+  $('#v').innerHTML='<h1>Группа</h1><p class="mut">Пометки — повод проверить ситуацию, а не вывод. Решение всегда остаётся за человеком.</p>'+avgT()+
+  '<div class="card wrap"><table><tr><th>Спортсменка</th><th>Группа</th><th>Нагрузка за неделю</th><th>Последняя оценка</th></tr>'+
+  aths.map(a=>{const last=DB.rep.filter(r=>r.u===a.u).map(r=>r.date).sort().pop(),w=weekly(a.u,1)[0].v;
+    return '<tr><td>'+esc(a.name)+'</td><td><select aria-label="Группа" onchange="setG(\''+a.u+'\',this.value)">'+Object.keys(DB.sched).map(g=>'<option '+(g===a.group?'selected':'')+'>'+esc(g)+'</option>').join('')+'</select></td><td>'+w+'</td><td>'+(last?wl(last):'нет данных')+'</td></tr>'}).join('')+'</table></div>'+
+  aths.map(a=>{const f=flags(a.u),rv=DB.rev[a.u];
+    return '<div class="card"><h2><span class="av">'+esc(a.name[0])+'</span> '+esc(a.name)+(f.length?' <span class="chip w">требует внимания</span>':' <span class="chip">пометок нет</span>')+'</h2>'+(f.length?f.map(x=>'<div class="flag">'+x+'</div>').join('')+(rv&&rv>Date.now()-864e5*3?'<span class="ok">Проверено '+new Date(rv).toLocaleDateString('ru-RU')+'</span>':'<button class="btn" onclick="DB.rev[\''+a.u+'\']=Date.now();save();render()">Я проверил(а) ситуацию</button>'):'<span class="ok">Пометок нет</span>')+'</div>'}).join('')}
+function openS(k){open=open===k?null:k;const r=DB.rep.find(r=>r.u===me.u&&r.key===k);draft=Object.assign({rpe:6,mood:4,pain:false,zone:ZONES[0],note:'',t0:Date.now()},r||{});render()}
+function avgT(){const s=DB.rep.filter(r=>r.sec).map(r=>r.sec);
+  return s.length?'<div class="stats"><div class="stat"><b>'+Math.round(s.reduce((a,b)=>a+b,0)/s.length)+' с</b>среднее время заполнения оценки (цель — меньше минуты)</div></div>':'<div class="card mut">Время заполнения оценки появится после первых оценок.</div>'}
+function setG(u,g){DB.users.find(x=>x.u===u).group=g;save();render()}
+function vSc(){
+  $('#v').innerHTML='<h1>Расписание групп</h1><p class="mut">По расписанию платформа предлагает спортсменкам оценить уже прошедшие занятия.</p>'+
+  Object.keys(DB.sched).map(g=>'<div class="card"><h2>Группа '+esc(g)+'</h2>'+DB.sched[g].map((s,i)=>'<div class="row" style="margin-bottom:6px"><span>'+DAYS[s.d]+', '+s.t+', '+s.m+' мин</span><button class="btn" onclick="DB.sched[\''+g+'\'].splice('+i+',1);save();render()">Удалить</button></div>').join('')+
+  '<div class="row" style="margin-top:10px"><select id="d'+g+'" aria-label="День">'+[1,2,3,4,5,6,7].map(d=>'<option value="'+d+'">'+DAYS[d]+'</option>').join('')+'</select><input id="t'+g+'" type="time" value="17:00" aria-label="Время" style="width:auto"><input id="m'+g+'" type="number" value="90" min="15" max="240" aria-label="Минут" style="width:90px"><button class="btn pri" onclick="addS(\''+g+'\')">Добавить занятие</button></div></div>').join('')}
+function addS(g){DB.sched[g].push({d:+$('#d'+g).value,t:$('#t'+g).value||'17:00',m:+$('#m'+g).value||90});DB.sched[g].sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t));save();render()}
+
+DB=load();
+try{const u=localStorage.getItem('gbme');me=DB.users.find(x=>x.u===u)||null}catch(e){}
+render();
+</script>
+</body>
+</html>
